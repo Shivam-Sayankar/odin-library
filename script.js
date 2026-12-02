@@ -61,7 +61,12 @@ submitButton.addEventListener('click', (e) => {
     const isBookRead = document.querySelector("#book-is-read-input")
     const newUniqueID = crypto.randomUUID();
 
-    if (bookTitleInput.value !== "" && bookAuthorInput.value !== "" && bookPagesInput.value !== "") {
+    if (
+        bookTitleInput.value !== "" &&
+        bookAuthorInput.value !== "" &&
+        bookPagesInput.value !== ""
+    ) {
+
         addBookToLibrary(
             bookTitleInput.value,
             bookAuthorInput.value,
@@ -69,6 +74,10 @@ submitButton.addEventListener('click', (e) => {
             isBookRead.checked,
             newUniqueID
         )
+
+        bookTitleInput.setCustomValidity("")
+        bookAuthorInput.setCustomValidity("")
+        bookPagesInput.setCustomValidity("")
 
         bookTitleInput.value = ""
         bookAuthorInput.value = ""
@@ -82,7 +91,23 @@ submitButton.addEventListener('click', (e) => {
     }
 
     else {
-        alert("Please fill all the entries in the form")
+        // alert("Please fill all the entries in the form")
+        // THE ABOVE ALERT MESSAGE IS BEING REPLACED WITH THE CUSTOM VALIDITY SNIPPET BELOW IN THIS ELSE BLOCK ITSELF
+
+        if (bookTitleInput.value === '') {
+            bookTitleInput.setCustomValidity("The book title must be filled!")
+            bookTitleInput.reportValidity()
+        }
+
+        else if (bookAuthorInput.value === '') {
+            bookAuthorInput.setCustomValidity("The author name must be filled!")
+            bookAuthorInput.reportValidity()
+        }
+
+        else if (bookPagesInput.value === '') {
+            bookPagesInput.setCustomValidity("The number of pages must be filled!")
+            bookPagesInput.reportValidity()
+        }
     }
 
 })
